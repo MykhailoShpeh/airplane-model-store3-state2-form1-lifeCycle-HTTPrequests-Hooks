@@ -7,7 +7,7 @@ const BASE_URL = "http://localhost:3000/";
 
 const ENDPOINT_AIRCRAFTS_DB = "aircraftsDB"; //* незмінна DB (тільки для читання), для оновлення карток в початковий стан
 
-const ENDPOINT_AIRCRAFTS = "aircrafts";
+const ENDPOINT_AIRCRAFTS = "aircraftsHooks";
 // const ENDPOINT_AIRCRAFTS = "aircrafts1"; //! ❌ викликає помилку 404
 
 const ENDPOINT_USERS_AIRCRAFTS = "usersAircrafts";

@@ -32,8 +32,8 @@ import {
 createRoot(document.getElementById('root')).render(
   // <StrictMode>
   <>
-    {/* <BrowserRouter basename="/airplane-model-store3-state2-form1-lifeCycle-HTTPrequests"> */}
-    <BrowserRouter basename="/airplane-model-store3-state2-form1-lifeCycle-HTTPrequests">
+    {/* <BrowserRouter basename="/airplane-model-store3-state2-form1-lifeCycle-HTTPrequests-Hooks"> */}
+    <BrowserRouter basename="/airplane-model-store3-state2-form1-lifeCycle-HTTPrequests-Hooks">
       <App />
       {/* <AppCounter /> */}
       {/* <AppColorBox /> */}
