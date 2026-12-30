@@ -77,6 +77,9 @@ export function Planes({
             case 'helicopter':
                 return 'helicopterTitle';
 
+            case 'tiltrotor': 
+            return 'tiltrotorTitle'
+
             default:
                 return "title";
         }

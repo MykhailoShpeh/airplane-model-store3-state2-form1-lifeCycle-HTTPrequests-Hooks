@@ -61,6 +61,11 @@ h3 {
     background-color: #9accf5;
 }
 
+.tiltrotorTitle {
+    composes: title;
+    background: linear-gradient(183deg, #9accf5 35%, yellow 100%);
+}
+
 .but {
     width: 70%;
     margin: 20px auto;

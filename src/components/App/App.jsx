@@ -420,7 +420,7 @@ export class App extends Component {
 
   planeFiltration = () => {
     console.log("Planes")
-    const planesArray = this.state.modelsSelectedScale.filter(item => item.aircraftType === "plane")
+    const planesArray = this.state.modelsSelectedScale.filter(item => item.aircraftType === "plane" || item.aircraftType === "tiltrotor")
     console.log("planesArray: ", planesArray);
     this.setState({
       // isAll: false,
@@ -457,7 +457,7 @@ export class App extends Component {
   helicopterFiltration = () => {
     console.log("Helicopters")
 
-    const helicoptersArray = this.state.modelsSelectedScale.filter(item => item.aircraftType === "helicopter")
+    const helicoptersArray = this.state.modelsSelectedScale.filter(item => item.aircraftType === "helicopter" || item.aircraftType === "tiltrotor")
     console.log("helicoptersArray: ", helicoptersArray);
     this.setState({
       // isAll: false,
