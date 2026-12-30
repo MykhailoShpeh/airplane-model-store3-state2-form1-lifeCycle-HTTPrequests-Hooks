@@ -10,7 +10,8 @@ export function RegistrationIdentification({
     onClose,
     activeUser,
     onSignOut,
-    loader
+    loader,
+    error
 }) {
 
     // console.log("👍activeUser: ", activeUser);
@@ -19,7 +20,14 @@ export function RegistrationIdentification({
     return (
 
         <div className={css.boxRegistrationIdentification}>
-            {!activeUser && !loader &&
+            {
+                 error &&
+                <>
+                    <h2 style={{ textAlign: 'center' }}>Базу даних ЛА завантажено з резервного JSON-файла </h2>
+                </>
+            }
+
+            {!error && !activeUser && !loader &&
                 <>
                     <h2 className={css.titleRegistrationIdentification}>Для здійснення покупок необхідно увійти до свого акаунту →</h2>
                     <div className={css.buttonBoxRegistrationIdentification}>
@@ -71,7 +79,7 @@ export function RegistrationIdentification({
                 </>
             }
 
-            {loader &&
+            {loader && !error &&
                 <Ring
                     size={36}
                     speed={1.5}

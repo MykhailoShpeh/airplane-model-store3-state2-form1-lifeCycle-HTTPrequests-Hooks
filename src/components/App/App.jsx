@@ -4,7 +4,7 @@ import '@/App.css';
 import { Section } from '@/components/Section/Section.jsx';
 import planes from '@/json/planes.json';
 import helicopters from '@/json/helicopters.json';
-// import aircrafts from '@/json/aircrafts.json';
+import aircraftsReserve from '@/json/aircrafts.json';
 import { PlanesList } from '@/components/PlanesList/PlanesList.jsx';
 import { ScaleSelection } from '@/components/ScaleSelection/ScaleSelection.jsx';
 import { Filter } from '@/components/Filter/Filter.jsx';
@@ -156,7 +156,7 @@ export class App extends Component {
       // sortedAircrafts.length = 0;
 
       // sortedAircrafts.push(...arrayYes, ...arrayNo)
-      
+
       // console.log("✅✈️sortedAircrafts: ", sortedAircrafts);
 
       //! Штучно затримуємо відображення результату на 2 секунди
@@ -197,7 +197,11 @@ export class App extends Component {
       console.log("‼️ Помилка отримання початкових даних: ", error)
 
       this.setState({
-        error
+        error,
+        aircraftArray: aircraftsReserve,
+        aircraftsArrAfterFiltration: aircraftsReserve,
+        modelsSelectedScale: aircraftsReserve,
+        loader: false
       })
     }
   }
@@ -1211,6 +1215,7 @@ export class App extends Component {
           activeUser={activeUser}
           onSignOut={this.signOut}
           loader={loader}
+          error={error}
         />
 
         {showModal && users.length && <ModalRegistrationIdentification
@@ -1267,40 +1272,42 @@ export class App extends Component {
         >
           <PlanesList items={helicopters} />
         </Section > */}
-         <Section
-            // isOn={this.state.isAll}
-            title={aircraftTitle}
-            bgColor={bgColor}
-            totalTypes={totalTypes}
+        <Section
+          // isOn={this.state.isAll}
+          title={aircraftTitle}
+          bgColor={bgColor}
+          totalTypes={totalTypes}
+          totalModels={totalModels}
+          selectedModels={selectedModels}
+          isCartButton={isCartButton}
+          selectedModelsArrAfterFiltration={selectedModelsArrAfterFiltration}
+
+        >
+
+          <PlanesList
+            //todo var.1
+            // items={aircraftArray}
+            //todo var.2
+            //! Приклад початкового сортування на ім'я (за полем name.brief)
+            // items={
+            //   isCartButton
+            //   ? selectedModels.sort((firstModel, secondModel) => firstModel.name.brief.localeCompare(secondModel.name.brief))
+            //     : aircraftArray.sort((firstModel, secondModel) => firstModel.name.brief.localeCompare(secondModel.name.brief))}
+
+            items={isCartButton
+              ? selectedModels
+              : aircraftArray}
+            onActiveId={this.getActiveId}
+            indicesSelectedModels={indicesSelectedModels}
             totalModels={totalModels}
-            selectedModels={selectedModels}
-            isCartButton={isCartButton}
-            selectedModelsArrAfterFiltration={selectedModelsArrAfterFiltration}
-          >
-
-            <PlanesList
-              //todo var.1
-              // items={aircraftArray}
-              //todo var.2
-              //! Приклад початкового сортування на ім'я (за полем name.brief)
-              // items={
-              //   isCartButton
-              //   ? selectedModels.sort((firstModel, secondModel) => firstModel.name.brief.localeCompare(secondModel.name.brief))
-              //     : aircraftArray.sort((firstModel, secondModel) => firstModel.name.brief.localeCompare(secondModel.name.brief))}
-
-              items={isCartButton
-                ? selectedModels
-                : aircraftArray}
-              onActiveId={this.getActiveId}
-              indicesSelectedModels={indicesSelectedModels}
-              totalModels={totalModels}
-              // onHighlightTextProtection={this.highlightTextProtection}
-              searchInputValue={searchInputValue}
-              radioButtonValue={radioButtonValue}
-              activeuser={activeUser}
-              loader={loader}
-            />
-          </Section >
+            // onHighlightTextProtection={this.highlightTextProtection}
+            searchInputValue={searchInputValue}
+            radioButtonValue={radioButtonValue}
+            activeuser={activeUser}
+            loader={loader}
+            error={error}
+          />
+        </Section >
         {/* <Section
           // isOn={this.state.isPlanes}>
           title="Магазин моделей літаків"

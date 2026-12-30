@@ -11,22 +11,25 @@ export function Section({
     totalModels,
     selectedModels,
     isCartButton,
-    selectedModelsArrAfterFiltration
+    selectedModelsArrAfterFiltration,
+    error
 }) {
     return (
-        !selectedModels.length && !selectedModelsArrAfterFiltration.length && isCartButton ? <h1 className={css.nullTitle}>Додайте товар до кошику</h1> :
-            <>
-                {isOn &&
-                    <section style={{ backgroundColor: bgColor, }}>
-                        {/* //! CSS-модулі з композицією класів */}
-                        {/* {title && <h2 className={`${css.title} ${css.robotoBold}`}>{title}</h2>} */}
-                        {/* //! CSS-модулі з composes */}
-                        {title && <h2 className={css.titleRobotoBold}>{title}</h2>}
-                        <h3 className={css.titleTotalTypes}>Кількість типів ЛА: <span>{totalTypes}</span></h3>
-                        <h3 className={css.titleTotaModals}>Загальна кількість моделей: <span>{totalModels}</span></h3>
-                        {children}
-                    </section>}
-            </>
+
+
+!selectedModels.length && !selectedModelsArrAfterFiltration.length && isCartButton ? <h1 className={css.nullTitle}>Додайте товар до кошику</h1> :
+    <>
+        {isOn &&
+            <section style={{ backgroundColor: bgColor, }}>
+                {/* //! CSS-модулі з композицією класів */}
+                {/* {title && <h2 className={`${css.title} ${css.robotoBold}`}>{title}</h2>} */}
+                {/* //! CSS-модулі з composes */}
+                {title && <h2 className={css.titleRobotoBold}>{title}</h2>}
+                <h3 className={css.titleTotalTypes}>Кількість типів ЛА: <span>{totalTypes}</span></h3>
+                <h3 className={css.titleTotaModals}>Загальна кількість моделей: <span>{totalModels}</span></h3>
+                {children}
+            </section>}
+    </>
     );
 }
 
